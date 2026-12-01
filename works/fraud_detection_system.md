@@ -8,19 +8,19 @@
 
 ## Table of Contents
 
-1. [Introduction](#introduction)
-2. [What the System Demonstrates](#what-the-system-demonstrates)
-3. [Architecture at a Glance](#architecture-at-a-glance)
-4. [Understanding the Fraud Scenarios](#understanding-the-fraud-scenarios)
-5. [Configuring the Simulation](#configuring-the-simulation)
-6. [Part One: The Transaction Side (Local Environment)](#part-one-the-transaction-side-local-environment)
-7. [Part Two: The Cloud Side (AWS)](#part-two-the-cloud-side-aws)
-8. [Understanding the Data](#understanding-the-data)
-9. [Processing Windows and Scheduling](#processing-windows-and-scheduling)
-10. [Email Alerts](#email-alerts)
-11. [Running It Well: Operational Considerations](#running-it-well-operational-considerations)
-12. [Limitations and Future Enhancements](#limitations-and-future-enhancements)
-13. [Conclusion](#conclusion)
+1. Introduction
+2. What the System Demonstrates
+3. Architecture at a Glance
+4. Understanding the Fraud Scenarios
+5. Configuring the Simulation
+6. Part One: The Transaction Side
+7. Part Two: The Cloud Side (AWS)
+8. Understanding the Data
+9. Processing Windows and Scheduling
+10. Email Alerts
+11. Running It Well: Operational Considerations
+12. Limitations and Future Enhancements
+13. Conclusion
 
 ---
 

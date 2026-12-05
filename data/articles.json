@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T18:30:34.078Z",
+  "generatedAt": "2026-12-05T07:57:12.307Z",
   "articles": [
     {
       "title": "Database and Different Backup Strategies",
@@ -131,6 +131,23 @@
       "path": "articles/PostgreSQL/roles_and_privileges_management_postgresql.md",
       "slug": "postgresql/roles-and-privileges-management-in-postgresql",
       "filename": "roles_and_privileges_management_postgresql.md"
+    },
+    {
+      "title": "Window Functions in PostgreSQL",
+      "description": "How window functions differ from aggregates, and how to use OVER, PARTITION BY, LAG and RANK to solve real problems on the dvdrental database, with worked queries and output walk-throughs.",
+      "excerpt": "How window functions differ from aggregates, and how to use OVER, PARTITION BY, LAG and RANK to solve real problems on the dvdrental database, with worked queries and output walk-throughs.",
+      "category": "PostgreSQL",
+      "tags": [
+        "PostgreSQL",
+        "SQL",
+        "Window Functions",
+        "Query Optimization"
+      ],
+      "date": "2026-12-05",
+      "readingTime": 12,
+      "path": "articles/PostgreSQL/window-functions-in-postgresql.md",
+      "slug": "postgresql/window-functions-in-postgresql",
+      "filename": "window-functions-in-postgresql.md"
     }
   ],
   "highlights": [
@@ -159,7 +176,7 @@
     },
     {
       "name": "PostgreSQL",
-      "count": 5
+      "count": 6
     }
   ]
 }

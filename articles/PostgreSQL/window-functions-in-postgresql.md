@@ -62,12 +62,13 @@ order by f.film_id;
 
 Run it in the `dvdrental` database and we get this:
 
-![Stock inventory per film per store](./images/window-functions/total_stocks_per_film_per_store.png.png
 
-*Fig. 1: Stock inventory per film per store.*
+<figure>
+  <img src="articles/PostgreSQL/images/window-functions/total_stocks_per_film_per_store.png" alt="Stock inventory per film per store">
+  <figcaption>Fig. 1: Stock inventory per film per store.</figcaption>
+</figure>
 
 A few things to notice:
-
 - `ACADEMY DINOSAUR` (film 1) appears **twice**, once for store 1 and once for store 2, each with a stock of 4. The many inventory rows for that film have been collapsed into one row per store.
 - `film_id` is the primary key of `film`, so PostgreSQL lets us select `f.title` and `f.release_year` without adding them to `GROUP BY`. They are functionally dependent on `film_id`.
 - We used a `LEFT JOIN`, so a film with no inventory at all would still appear, with a `NULL` store and a stock of `0`.
@@ -108,9 +109,11 @@ left join dvdrental.address a
 
 The result:
 
-![Window function preserving row detail](./images/window-functions/stock_per_film_with_store_info.png)
+<figure>
+  <img src="articles/PostgreSQL/images/window-functions/stock_per_film_with_store_info.png" alt="Window function preserving row detail">
+  <figcaption>Fig. 2: A window function preserves the additional information of each row, without collapsing records from the result set.</figcaption>
+</figure>
 
-*Fig. 2: A window function preserves the additional information of each row, without collapsing records from the result set.*
 
 Film 1 now shows one row per physical inventory item (`inventory_id` 1 to 4 at `47 MySakila Drive`, 5 to 8 at `28 MySQL Boulevard`). Every row carries `total_stock = 4`, the count for its own film and store.
 
@@ -177,9 +180,10 @@ ORDER BY film_id, revenue_month;
 
 **The `COALESCE`.** A film's first month has no previous row, so `LAG` returns `NULL`, and `revenue - NULL` would be `NULL`. `COALESCE(..., 0)` treats "no previous month" as zero revenue, so the first difference equals the revenue itself.
 
-![LAG showing month-by-month revenue change](./images/window-functions/revenue_trend_month_by_month.png.png)
-
-*Fig. 3: Using the `lag` window function to compare the performance of a film month by month.*
+<figure>
+  <img src="articles/PostgreSQL/images/window-functions/revenue_trend_month_by_month.png" alt="LAG showing month-by-month revenue change">
+  <figcaption>Fig. 3: Using the `lag` window function to compare the performance of a film month by month.</figcaption>
+</figure>
 
 ### Reading the output
 
@@ -266,9 +270,10 @@ rank() over (partition by stf.store_id order by rbc.rental_counts desc)
 
 This is also why we needed the CTE. A window function cannot be used in `WHERE` directly, because `WHERE` runs before window functions are computed. The ranking has to be calculated in an inner query, so the outer query can filter on the finished `rank_num` column.
 
-![Top 3 customers per store](./images/window-functions/top_3_customers_by_store.png)
-
-*Fig. 4: Top 3 customers of each store, based on their rental frequency.*
+<figure>
+  <img src="articles/PostgreSQL/images/window-functions/top_3_customers_by_store.png" alt="Top 3 customers per store">
+  <figcaption>Fig. 4: Top 3 customers of each store, based on their rental frequency.</figcaption>
+</figure>
 
 ### Reading the output, and why ties matter
 
